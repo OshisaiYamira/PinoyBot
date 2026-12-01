@@ -1,6 +1,8 @@
 import csv
 import random
 from pinoybot import tag_language
+from features import extract_features
+from sklearn.tree import DecisionTreeClassifier
 
 with open("pinoybot_words.csv", encoding="utf-8-sig") as file:
     rows = list(csv.DictReader(file))
@@ -11,7 +13,7 @@ sentence_ids = sorted({
 
 random.Random(0).shuffle(sentence_ids)
 
-#the 70-15-15 splt thing
+#setup the 70-15-15 splt thing
 train_ids = sentence_ids[:24]
 val_ids = sentence_ids[24:29]
 test_ids = sentence_ids[29:]
@@ -31,6 +33,22 @@ for row in rows:
 
     elif sentence_id in test_ids:
         test.append(row)
+
+#turn training data to readable format
+X_train = [] #featrures
+y_train = [] #correct labels
+
+for row in train:
+    word = row["word"]
+    label = row["label"]
+
+    features = extract_features(word)
+
+    X_train.append(features)
+    y_train.append(label)
+
+model = DecisionTreeClassifier(random_state=0)
+model.fit(X_train, y_train)
 
 #the meat
 words = []
