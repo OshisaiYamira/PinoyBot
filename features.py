@@ -3,8 +3,8 @@ def extract_features(word):
     capitalized = int(word[:1].isupper())
     alphabetic = int(word.isalpha())
 
-    prefix = int(word.startswith(("ng", "ma", "ipa", "is", "paki", "pag", "ka")))
-    suffix = int(word.endswith(("it", "in", "ng", "sya", "sa", "a")))
+    prefix = int(word.lower().startswith(("ng", "ma", "ipa", "is", "paki", "pag", "ka", "ini", "na", "may")))
+    suffix = int(word.lower().endswith(("it", "in", "ng", "sya", "sa", "ma", "la", "ga", "nda")))
 
     features = [length, capitalized, alphabetic, prefix, suffix]
 
