@@ -58,7 +58,12 @@ for row in val:
     words.append(row["word"])
     actual_labels.append(row["label"])
 
-predicted_labels = tag_language(words)
+X_val = []
+for word in words:
+    features = extract_features(word)
+    X_val.append(features)
+
+predicted_labels = model.predict(X_val)
 
 #accuracy test
 correct = 0
